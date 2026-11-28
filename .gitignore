@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 模型产物（docker 镜像里会重新训练）
+models/*.joblib
+models/metadata.json
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store

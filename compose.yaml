@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://anomaly:anomaly@db:5432/anomaly
+    depends_on:
+      db:
+        condition: service_healthy    # 等数据库真正就绪，而不只是已启动
+    volumes:
+      - model_data:/app/models         # 模型持久化，容器重建不重复训练
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: anomaly
+      POSTGRES_PASSWORD: anomaly
+      POSTGRES_DB: anomaly
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anomaly -d anomaly"]
+      interval: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  model_data:
+  pg_data:
